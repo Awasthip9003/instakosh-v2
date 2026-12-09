@@ -11,6 +11,7 @@ import {
   Layers,
   Link2,
   Loader2,
+  Share2,
   Trash2,
   X,
 } from 'lucide-react';
@@ -26,7 +27,12 @@ import {
   loadHistory,
   saveHistoryEntry,
 } from '../services/instagramClient';
-import type { DownloadTab, ExtractionResult, HistoryEntry } from '../types/instagram';
+import type {
+  DownloadTab,
+  ExtractedMediaItem,
+  ExtractionResult,
+  HistoryEntry,
+} from '../types/instagram';
 import { recordGlobalDownload } from './TotalDownloadsCounter';
 
 export interface ExtractorWorkspaceHandle {
@@ -115,11 +121,14 @@ export const ExtractorWorkspace = forwardRef<ExtractorWorkspaceHandle, Extractor
     const [result, setResult] = useState<ExtractionResult | null>(null);
     const [history, setHistory] = useState<HistoryEntry[]>(() => loadHistory());
     const [copiedId, setCopiedId] = useState<string | null>(null);
+    const [sharingId, setSharingId] = useState<string | null>(null);
+    const [sharedId, setSharedId] = useState<string | null>(null);
     const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
     const [failedHistoryThumbs, setFailedHistoryThumbs] = useState<Record<string, boolean>>({});
     const [clipboardHelp, setClipboardHelp] = useState<string | null>(null);
     const localInputRef = useRef<HTMLInputElement | null>(null);
     const resultsRef = useRef<HTMLDivElement | null>(null);
+    const shareMediaCacheRef = useRef<Map<string, File>>(new Map());
 
     const runExtraction = async (targetUrl: string) => {
       if (loading || !targetUrl.trim()) return;
@@ -127,6 +136,7 @@ export const ExtractorWorkspace = forwardRef<ExtractorWorkspaceHandle, Extractor
       setLoading(true);
       setResult(null);
       setFailedImages({});
+      shareMediaCacheRef.current.clear();
 
       try {
         const extracted = await extractInstagramFromClient(targetUrl);
@@ -285,7 +295,155 @@ export const ExtractorWorkspace = forwardRef<ExtractorWorkspaceHandle, Extractor
       }
     };
 
+    const handleShareMedia = async (item: ExtractedMediaItem, resultData: ExtractionResult) => {
+      if (sharingId) return;
+
+      const shareTitle = resultData.authorHandle
+        ? `${resultData.authorHandle} · InstaKosh`
+        : 'InstaKosh';
+      const shareText = resultData.caption ? resultData.caption.slice(0, 140) : undefined;
+      const fallbackUrl = item.url || resultData.normalizedUrl;
+
+      const copyFallback = async (message: string) => {
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(fallbackUrl);
+          }
+          onNotify(message);
+        } catch {
+          onNotify(t.shareError);
+        }
+      };
+
+      if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
+        await copyFallback(t.shareFallbackCopied);
+        return;
+      }
+
+      const expectedMime = item.type === 'video' ? 'video/mp4' : 'image/jpeg';
+      const supportsFileShare = (() => {
+        if (typeof navigator.canShare !== 'function') return false;
+        try {
+          const probeFile = new File([''], item.filename, { type: expectedMime });
+          return navigator.canShare({ files: [probeFile] });
+        } catch {
+          return false;
+        }
+      })();
+
+      const markShared = (countDownload: boolean) => {
+        if (countDownload) {
+          recordGlobalDownload(1);
+        }
+        setSharedId(item.id);
+        onNotify(t.sharedToast);
+        window.setTimeout(() => {
+          setSharedId((prev) => (prev === item.id ? null : prev));
+        }, 2000);
+      };
+
+      const getErrorName = (err: unknown): string =>
+        err && typeof err === 'object' && 'name' in err
+          ? String((err as { name: unknown }).name)
+          : '';
+
+      // If browser supports sharing URLs/text only, invoke share immediately inside user gesture
+      if (!supportsFileShare) {
+        try {
+          await navigator.share({
+            title: shareTitle,
+            text: shareText,
+            url: fallbackUrl,
+          });
+          markShared(false);
+        } catch (err) {
+          if (getErrorName(err) === 'AbortError') return;
+          await copyFallback(t.shareFallbackCopied);
+        }
+        return;
+      }
+
+      // Fast path: cached File can be shared immediately within user gesture
+      const cachedFile = shareMediaCacheRef.current.get(item.id);
+      if (cachedFile) {
+        try {
+          await navigator.share({
+            files: [cachedFile],
+            title: shareTitle,
+            text: shareText,
+          });
+          markShared(true);
+          return;
+        } catch (err) {
+          if (getErrorName(err) === 'AbortError') return;
+          // Fall through to URL share or clipboard fallback below
+        }
+      }
+
+      // Fetch proxied media file and share via native Web Share sheet
+      setSharingId(item.id);
+      let fetchedFile: File | null = null;
+      try {
+        const previewSrc = buildProxyPreviewUrl(item.url, item.filename, resultData.extractedVia);
+        const res = await fetch(previewSrc);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const blob = await res.blob();
+        const rawType = (blob.type || expectedMime).split(';')[0].trim().toLowerCase();
+        const cleanMime =
+          rawType.startsWith('video/') || rawType.startsWith('image/')
+            ? rawType
+            : expectedMime;
+        const candidateFile = new File([blob], item.filename, { type: cleanMime });
+
+        if (navigator.canShare({ files: [candidateFile] })) {
+          fetchedFile = candidateFile;
+          if (blob.size <= 50 * 1024 * 1024) {
+            shareMediaCacheRef.current.set(item.id, candidateFile);
+          }
+          await navigator.share({
+            files: [candidateFile],
+            title: shareTitle,
+            text: shareText,
+          });
+          markShared(true);
+          return;
+        }
+
+        // Device declined this specific file object; try sharing URL instead
+        await navigator.share({
+          title: shareTitle,
+          text: shareText,
+          url: fallbackUrl,
+        });
+        markShared(false);
+      } catch (err) {
+        const errName = getErrorName(err);
+        if (errName === 'AbortError') return;
+        if (errName === 'NotAllowedError' && fetchedFile) {
+          onNotify(t.shareReadyRetry);
+          return;
+        }
+        // Final fallback: try URL share, else copy media URL
+        try {
+          await navigator.share({
+            title: shareTitle,
+            text: shareText,
+            url: fallbackUrl,
+          });
+          markShared(false);
+        } catch (urlErr) {
+          if (getErrorName(urlErr) === 'AbortError') return;
+          await copyFallback(t.shareError);
+        }
+      } finally {
+        setSharingId((prev) => (prev === item.id ? null : prev));
+      }
+    };
+
     const handleLoadHistoryItem = (entry: HistoryEntry) => {
+      shareMediaCacheRef.current.clear();
       setUrlInput(entry.sourceUrl);
       setResult({
         ok: true,
@@ -419,6 +577,7 @@ export const ExtractorWorkspace = forwardRef<ExtractorWorkspaceHandle, Extractor
                         setUrlInput('');
                         setResult(null);
                         setClipboardHelp(null);
+                        shareMediaCacheRef.current.clear();
                         localInputRef.current?.focus();
                       }}
                       aria-label={t.clearBtn}
@@ -580,6 +739,7 @@ export const ExtractorWorkspace = forwardRef<ExtractorWorkspaceHandle, Extractor
                             </div>
 
                             <div className="w-full min-h-[44px] rounded-xl skeleton-shimmer" />
+                            <div className="w-full min-h-[42px] rounded-xl skeleton-shimmer" />
                             <div className="w-full min-h-[40px] rounded-xl skeleton-shimmer" />
 
                             <div className="grid grid-cols-2 gap-2">
@@ -739,6 +899,34 @@ export const ExtractorWorkspace = forwardRef<ExtractorWorkspaceHandle, Extractor
                             <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
                             <span>{item.type === 'video' ? t.downloadVideo : t.downloadPhoto}</span>
                           </motion.a>
+
+                          <motion.button
+                            type="button"
+                            whileTap={sharingId === item.id ? undefined : { scale: 0.98 }}
+                            disabled={sharingId === item.id}
+                            aria-busy={sharingId === item.id}
+                            onClick={() => void handleShareMedia(item, result)}
+                            className={`inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 min-h-[42px] text-xs sm:text-sm font-semibold rounded-xl border transition-colors whitespace-nowrap cursor-pointer disabled:opacity-80 disabled:cursor-wait ${
+                              sharedId === item.id
+                                ? 'text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/70'
+                                : 'text-teal-800 dark:text-teal-300 bg-teal-50/85 dark:bg-teal-500/12 hover:bg-teal-100/90 dark:hover:bg-teal-500/20 border-teal-200/90 dark:border-teal-500/35'
+                            }`}
+                          >
+                            {sharingId === item.id ? (
+                              <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />
+                            ) : sharedId === item.id ? (
+                              <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                            ) : (
+                              <Share2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                            )}
+                            <span className="truncate">
+                              {sharingId === item.id
+                                ? t.sharingMedia
+                                : sharedId === item.id
+                                  ? t.sharedBtn
+                                  : t.shareMedia}
+                            </span>
+                          </motion.button>
 
                           {item.type === 'video' && thumbDownloadHref && (
                             <a
