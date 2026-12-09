@@ -11,7 +11,7 @@ export const COPY = {
       developer: 'संपर्क',
     },
     topCta: 'लिंक पेस्ट करा',
-    heroKicker: 'इंस्टाग्राम मीडिया सेव्हर · डेव्हलपर: Awasthi Pradeep Santosh',
+    heroKicker: 'इंस्टाग्राम मीडिया सेव्हर · डेव्हलपर: Awasthi Pradeep',
     heroTitle: 'इंस्टाग्राम व्हिडिओ, स्टोरी आणि फोटो काही सेकंदांत डाउनलोड करा.',
     heroSubtitle:
       'फक्त इंस्टाग्राम रील, पोस्ट, स्टोरी किंवा प्रोफाइलची लिंक कॉपी करा आणि येथे पेस्ट करा. थेट मोबाईल किंवा कॉम्प्युटरवर HD क्वालिटीमध्ये सेव्ह करा.',
@@ -124,7 +124,7 @@ export const COPY = {
     ],
     developerProfile: {
       kicker: 'डेव्हलपर प्रोफाइल · थेट संपर्क',
-      name: 'Awasthi Pradeep Santosh',
+      name: 'Awasthi Pradeep',
       role: 'वेब डेव्हलपर आणि InstaKosh क्रिएटर',
       bio: 'युझर्सना कोणत्याही जाहिराती किंवा लॉगिनशिवाय जलद आणि सोप्या पद्धतीने इंस्टाग्राम रील्स, स्टोरी आणि फोटो सेव्ह करता यावेत यासाठी InstaKosh तयार केले आहे. काही शंका, तांत्रिक अडचण किंवा नवीन सूचनेसाठी थेट संपर्क साधा.',
       emailLabel: 'ई-मेल',
@@ -160,10 +160,10 @@ export const COPY = {
       subtitle: 'मोबाईल आणि डेस्कटॉपवरून सेव्ह केलेले रील्स, स्टोरी आणि फोटो',
       unit: 'मीडिया फाइल्स सेव्ह',
     },
-    footerCredit: 'डेव्हलपर: Awasthi Pradeep Santosh · सर्व हक्क राखीव',
+    footerCredit: 'डेव्हलपर: Awasthi Pradeep · सर्व हक्क राखीव',
     footerCreditParts: {
       prefix: 'डेव्हलपर:',
-      name: 'Awasthi Pradeep Santosh',
+      name: 'Awasthi Pradeep',
       rights: 'सर्व हक्क राखीव',
     },
     footerNote: 'फक्त वैयक्तिक बॅकअप आणि सार्वजनिक इंस्टाग्राम सामग्रीसाठी वापरा. क्रिएटर्सच्या कॉपीराइटचा आदर करा.',
@@ -178,7 +178,7 @@ export const COPY = {
       developer: 'Contact',
     },
     topCta: 'Paste Link',
-    heroKicker: 'Instagram Media Saver · Developer: Awasthi Pradeep Santosh',
+    heroKicker: 'Instagram Media Saver · Developer: Awasthi Pradeep',
     heroTitle: 'Download Instagram videos, stories, and photos in seconds.',
     heroSubtitle:
       'Copy any Instagram Reel, Post, Story, or Profile link and paste it below. Preview and save original-quality MP4 videos and JPG photos directly to your device.',
@@ -291,7 +291,7 @@ export const COPY = {
     ],
     developerProfile: {
       kicker: 'Developer Profile · Direct Contact',
-      name: 'Awasthi Pradeep Santosh',
+      name: 'Awasthi Pradeep',
       role: 'Developer & Creator of InstaKosh',
       bio: 'Built InstaKosh to give users a clean, fast, and login-free way to save public Instagram Reels, Stories, and Photos. Reach out directly below for support, feedback, or inquiries.',
       emailLabel: 'Email',
@@ -327,10 +327,10 @@ export const COPY = {
       subtitle: 'Public Reels, Stories, and Photos saved across mobile and desktop',
       unit: 'media files saved',
     },
-    footerCredit: 'Developed by Awasthi Pradeep Santosh · All Rights Reserved',
+    footerCredit: 'Developed by Awasthi Pradeep · All Rights Reserved',
     footerCreditParts: {
       prefix: 'Developed by',
-      name: 'Awasthi Pradeep Santosh',
+      name: 'Awasthi Pradeep',
       rights: 'All Rights Reserved',
     },
     footerNote: 'Intended for personal backups of public Instagram media. Always respect creator rights.',

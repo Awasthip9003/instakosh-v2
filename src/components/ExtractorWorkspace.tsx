@@ -331,12 +331,32 @@ export const ExtractorWorkspace = forwardRef<ExtractorWorkspaceHandle, Extractor
               >
                 {(
                   [
-                    { key: 'all', Icon: Layers },
-                    { key: 'video', Icon: Film },
-                    { key: 'story', Icon: Clock },
-                    { key: 'photo', Icon: ImageIcon },
+                    {
+                      key: 'all',
+                      Icon: Layers,
+                      pill: 'bg-gradient-to-r from-rose-50 to-pink-50 dark:from-rose-950/60 dark:to-pink-950/60 ring-rose-200 dark:ring-rose-500/40',
+                      icon: 'text-[#E11D48] dark:text-rose-400',
+                    },
+                    {
+                      key: 'video',
+                      Icon: Film,
+                      pill: 'bg-gradient-to-r from-orange-50 to-amber-50 dark:from-orange-950/60 dark:to-amber-950/60 ring-orange-200 dark:ring-orange-500/40',
+                      icon: 'text-[#EA580C] dark:text-orange-400',
+                    },
+                    {
+                      key: 'story',
+                      Icon: Clock,
+                      pill: 'bg-gradient-to-r from-violet-50 to-purple-50 dark:from-violet-950/60 dark:to-purple-950/60 ring-violet-200 dark:ring-violet-500/40',
+                      icon: 'text-[#7C3AED] dark:text-violet-400',
+                    },
+                    {
+                      key: 'photo',
+                      Icon: ImageIcon,
+                      pill: 'bg-gradient-to-r from-sky-50 to-teal-50 dark:from-sky-950/60 dark:to-teal-950/60 ring-sky-200 dark:ring-sky-500/40',
+                      icon: 'text-[#0284C7] dark:text-sky-400',
+                    },
                   ] as const
-                ).map(({ key: tabKey, Icon }) => {
+                ).map(({ key: tabKey, Icon, pill, icon }) => {
                   const active = activeTab === tabKey;
                   return (
                     <button
@@ -355,13 +375,13 @@ export const ExtractorWorkspace = forwardRef<ExtractorWorkspaceHandle, Extractor
                         <motion.span
                           layoutId="instakosh-active-tab"
                           transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 bg-white dark:bg-zinc-800 rounded-lg shadow-sm ring-1 ring-zinc-200/70 dark:ring-zinc-700"
+                          className={`absolute inset-0 ${pill} rounded-lg shadow-sm ring-1`}
                         />
                       )}
                       <span className="relative z-10 inline-flex items-center gap-1.5">
                         <Icon
                           className={`w-3.5 h-3.5 transition-colors ${
-                            active ? 'text-[#E11D48] dark:text-rose-400' : 'text-zinc-400 dark:text-zinc-500'
+                            active ? icon : 'text-zinc-400 dark:text-zinc-500'
                           }`}
                           aria-hidden="true"
                         />
@@ -378,7 +398,7 @@ export const ExtractorWorkspace = forwardRef<ExtractorWorkspaceHandle, Extractor
               <div className="flex flex-col sm:flex-row items-stretch gap-3 p-2.5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-[0_14px_40px_-14px_rgba(24,24,27,0.12)] dark:shadow-[0_14px_40px_-14px_rgba(0,0,0,0.55)] focus-within:border-[#E11D48] dark:focus-within:border-rose-500 focus-within:ring-4 focus-within:ring-rose-500/10 dark:focus-within:ring-rose-500/15 transition-all">
                 <div className="flex-1 flex items-center gap-2 min-w-0 bg-zinc-50/80 dark:bg-zinc-950/80 rounded-xl px-3 py-1 border border-zinc-200/70 dark:border-zinc-800/80">
                   <Link2
-                    className="hidden sm:block w-4 h-4 text-zinc-400 dark:text-zinc-500 shrink-0"
+                    className="hidden sm:block w-4 h-4 text-rose-400 dark:text-rose-400/80 shrink-0"
                     aria-hidden="true"
                   />
                   <input
@@ -411,7 +431,7 @@ export const ExtractorWorkspace = forwardRef<ExtractorWorkspaceHandle, Extractor
                     type="button"
                     whileTap={{ scale: 0.95 }}
                     onClick={handlePasteFromClipboard}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs font-semibold text-zinc-800 dark:text-zinc-100 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-700 hover:border-zinc-300 dark:hover:border-zinc-600 transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs font-semibold text-[#BE123C] dark:text-rose-300 bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 rounded-lg hover:bg-rose-100 dark:hover:bg-rose-500/25 transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-2xs"
                   >
                     <ClipboardPaste className="w-3.5 h-3.5 text-[#E11D48] dark:text-rose-400" aria-hidden="true" />
                     <span>{t.pasteBtn}</span>
@@ -725,7 +745,7 @@ export const ExtractorWorkspace = forwardRef<ExtractorWorkspaceHandle, Extractor
                               href={thumbDownloadHref}
                               download={item.filename.replace(/\.mp4$/i, '_cover.jpg')}
                               onClick={() => recordGlobalDownload(1)}
-                              className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 min-h-[40px] text-xs font-medium text-zinc-700 dark:text-zinc-200 bg-zinc-50 dark:bg-zinc-800/90 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl transition-colors whitespace-nowrap"
+                              className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 min-h-[40px] text-xs font-medium text-amber-800 dark:text-amber-300 bg-amber-50/80 dark:bg-amber-500/10 hover:bg-amber-100/80 dark:hover:bg-amber-500/20 border border-amber-200/80 dark:border-amber-500/30 rounded-xl transition-colors whitespace-nowrap"
                             >
                               <ImageIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                               <span>{t.downloadThumb}</span>
@@ -737,7 +757,7 @@ export const ExtractorWorkspace = forwardRef<ExtractorWorkspaceHandle, Extractor
                               href={item.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] text-xs font-medium text-zinc-700 dark:text-zinc-200 bg-zinc-50 dark:bg-zinc-800/90 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg transition-colors whitespace-nowrap"
+                              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] text-xs font-medium text-sky-700 dark:text-sky-300 bg-sky-50/80 dark:bg-sky-500/10 hover:bg-sky-100/80 dark:hover:bg-sky-500/20 border border-sky-200/80 dark:border-sky-500/30 rounded-lg transition-colors whitespace-nowrap"
                             >
                               <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                               <span className="truncate">{t.openOriginal}</span>
@@ -748,7 +768,7 @@ export const ExtractorWorkspace = forwardRef<ExtractorWorkspaceHandle, Extractor
                               className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
                                 copiedId === item.id
                                   ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/70'
-                                  : 'text-zinc-700 dark:text-zinc-200 bg-zinc-50 dark:bg-zinc-800/90 hover:bg-zinc-100 dark:hover:bg-zinc-800 border-zinc-200 dark:border-zinc-700'
+                                  : 'text-violet-700 dark:text-violet-300 bg-violet-50/80 dark:bg-violet-500/10 hover:bg-violet-100/80 dark:hover:bg-violet-500/20 border-violet-200/80 dark:border-violet-500/30'
                               }`}
                             >
                               {copiedId === item.id ? (

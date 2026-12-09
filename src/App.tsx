@@ -90,25 +90,25 @@ export function App() {
             >
               <a
                 href="#downloader"
-                className="hover:text-zinc-900 dark:hover:text-zinc-100 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                className="hover:text-[#E11D48] dark:hover:text-rose-400 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
                 {t.nav.downloader}
               </a>
               <a
                 href="#features"
-                className="hover:text-zinc-900 dark:hover:text-zinc-100 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                className="hover:text-[#EA580C] dark:hover:text-orange-400 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
                 {t.nav.features}
               </a>
               <a
                 href="#how-to-use"
-                className="hover:text-zinc-900 dark:hover:text-zinc-100 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                className="hover:text-[#7C3AED] dark:hover:text-violet-400 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
                 {t.nav.howToUse}
               </a>
               <a
                 href="#faq"
-                className="hover:text-zinc-900 dark:hover:text-zinc-100 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                className="hover:text-[#0D9488] dark:hover:text-teal-400 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
                 {t.nav.faq}
               </a>
@@ -175,7 +175,7 @@ export function App() {
                 >
                   <div className="space-y-3 sm:space-y-5">
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                      <p className="text-xs font-semibold text-[#BE123C] dark:text-rose-300">
                         {t.heroKicker}
                       </p>
                       <div className="flex flex-wrap items-center gap-2">
@@ -394,6 +394,24 @@ export function App() {
                   const spanClass = idx === 0 || idx === 3 ? 'md:col-span-2' : 'md:col-span-1';
                   const isFeatured = idx === 0;
                   const Icon = FEATURE_ICONS[idx] ?? Film;
+                  const cardTheme =
+                    idx === 1
+                      ? {
+                          card: 'bg-white dark:bg-zinc-900/90 border-amber-200/75 dark:border-zinc-800 hover:border-amber-300 dark:hover:border-amber-500/40',
+                          icon: 'bg-amber-50 dark:bg-amber-500/15 border-amber-200/80 dark:border-amber-500/30 text-amber-600 dark:text-amber-400',
+                          num: 'text-amber-700 dark:text-amber-400',
+                        }
+                      : idx === 2
+                        ? {
+                            card: 'bg-white dark:bg-zinc-900/90 border-sky-200/75 dark:border-zinc-800 hover:border-sky-300 dark:hover:border-sky-500/40',
+                            icon: 'bg-sky-50 dark:bg-sky-500/15 border-sky-200/80 dark:border-sky-500/30 text-sky-600 dark:text-sky-400',
+                            num: 'text-sky-700 dark:text-sky-400',
+                          }
+                        : {
+                            card: 'bg-white dark:bg-zinc-900/90 border-teal-200/75 dark:border-zinc-800 hover:border-teal-300 dark:hover:border-teal-500/40',
+                            icon: 'bg-teal-50 dark:bg-teal-500/15 border-teal-200/80 dark:border-teal-500/30 text-teal-600 dark:text-teal-400',
+                            num: 'text-teal-700 dark:text-teal-400',
+                          };
 
                   return (
                     <motion.article
@@ -406,7 +424,7 @@ export function App() {
                       className={`group relative overflow-hidden ${spanClass} p-6 sm:p-8 rounded-2xl border flex flex-col justify-between gap-6 transition-shadow duration-200 ${
                         isFeatured
                           ? 'bg-gradient-to-br from-[#9F1239] via-[#BE123C] to-[#6D28D9] dark:from-[#881337] dark:via-[#9D174D] dark:to-[#4C1D95] text-white border-rose-400/35 shadow-[0_18px_40px_-20px_rgba(225,29,72,0.45)] hover:shadow-[0_24px_50px_-18px_rgba(225,29,72,0.55)]'
-                          : 'bg-white dark:bg-zinc-900/90 text-zinc-900 dark:text-zinc-100 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-[0_14px_32px_-16px_rgba(24,24,27,0.14)] dark:hover:shadow-[0_14px_32px_-16px_rgba(0,0,0,0.6)]'
+                          : `${cardTheme.card} text-zinc-900 dark:text-zinc-100 hover:shadow-[0_14px_32px_-16px_rgba(24,24,27,0.14)] dark:hover:shadow-[0_14px_32px_-16px_rgba(0,0,0,0.6)]`
                       }`}
                     >
                       {isFeatured && (
@@ -422,14 +440,14 @@ export function App() {
                               className={`inline-flex items-center justify-center w-10 h-10 rounded-xl border transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3 ${
                                 isFeatured
                                   ? 'bg-white/15 border-white/25 text-amber-200'
-                                  : 'bg-rose-50 dark:bg-rose-500/15 border-rose-100 dark:border-rose-500/30 text-[#E11D48] dark:text-rose-400'
+                                  : cardTheme.icon
                               }`}
                             >
                               <Icon className="w-5 h-5" aria-hidden="true" />
                             </span>
                             <span
-                              className={`font-mono text-xs tabular-nums ${
-                                isFeatured ? 'text-rose-100' : 'text-zinc-500 dark:text-zinc-400'
+                              className={`font-mono text-xs font-semibold tabular-nums ${
+                                isFeatured ? 'text-rose-100' : cardTheme.num
                               }`}
                             >
                               {feat.num}
@@ -526,7 +544,15 @@ export function App() {
 
                       <div className="p-5 sm:p-6 flex-1 flex flex-col gap-2.5 bg-white dark:bg-zinc-900">
                         <div className="flex items-center gap-3">
-                          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-500/15 border border-rose-100 dark:border-rose-500/30 font-mono text-xs font-semibold text-[#E11D48] dark:text-rose-400 tabular-nums shrink-0 transition-colors duration-200 group-hover:bg-[#E11D48] group-hover:text-white dark:group-hover:border-[#E11D48]">
+                          <span
+                            className={`inline-flex items-center justify-center w-8 h-8 rounded-lg border font-mono text-xs font-semibold tabular-nums shrink-0 transition-colors duration-200 ${
+                              idx === 0
+                                ? 'bg-rose-50 dark:bg-rose-500/15 border-rose-200 dark:border-rose-500/30 text-[#E11D48] dark:text-rose-400 group-hover:bg-[#E11D48] group-hover:text-white group-hover:border-[#E11D48]'
+                                : idx === 1
+                                  ? 'bg-orange-50 dark:bg-orange-500/15 border-orange-200 dark:border-orange-500/30 text-orange-600 dark:text-orange-400 group-hover:bg-orange-600 group-hover:text-white group-hover:border-orange-600'
+                                  : 'bg-violet-50 dark:bg-violet-500/15 border-violet-200 dark:border-violet-500/30 text-violet-600 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white group-hover:border-violet-600'
+                            }`}
+                          >
                             {step.num.replace('.', '')}
                           </span>
                           <h3 className="font-display text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-50">
@@ -576,7 +602,11 @@ export function App() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.15 }}
                       transition={{ duration: 0.25, delay: idx * 0.05 }}
-                      className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
+                      className={`rounded-2xl bg-white dark:bg-zinc-900 border overflow-hidden transition-colors ${
+                        isOpen
+                          ? 'border-rose-200 dark:border-rose-500/40 shadow-xs'
+                          : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
+                      }`}
                     >
                       <button
                         type="button"
@@ -584,7 +614,13 @@ export function App() {
                         onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                         className="w-full px-5 py-4 min-h-[56px] flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E11D48]"
                       >
-                        <span className="font-display text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                        <span
+                          className={`font-display text-sm sm:text-base font-semibold transition-colors ${
+                            isOpen
+                              ? 'text-[#BE123C] dark:text-rose-300'
+                              : 'text-zinc-900 dark:text-zinc-100'
+                          }`}
+                        >
                           {item.q}
                         </span>
                         <ChevronDown
