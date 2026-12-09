@@ -79,12 +79,12 @@ export function CustomCursor() {
       <div
         ref={ringRef}
         aria-hidden="true"
-        className={`pointer-events-none fixed top-0 left-0 z-[9998] rounded-full border transition-[width,height,border-color,opacity,background-color] duration-200 ${
+        className={`pointer-events-none fixed top-0 left-0 z-[9998] w-9 h-9 rounded-full border transition-[transform,border-color,opacity,background-color] duration-200 ${
           visible ? 'opacity-100' : 'opacity-0'
         } ${
           hoveringInteractive
-            ? 'w-12 h-12 border-[#E11D48]/70 bg-[#E11D48]/5'
-            : 'w-9 h-9 border-[#E11D48]/35 bg-transparent'
+            ? 'scale-125 border-[#E11D48]/70 bg-[#E11D48]/5'
+            : 'scale-100 border-[#E11D48]/35 bg-transparent'
         }`}
       />
     </>

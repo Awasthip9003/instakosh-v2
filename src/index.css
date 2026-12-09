@@ -198,11 +198,11 @@
 .skeleton-shimmer-dark {
   position: relative;
   overflow: hidden;
-  background-color: #18181b;
+  background: linear-gradient(135deg, #fce7f3 0%, #e0e7ff 100%);
 }
 
 .dark .skeleton-shimmer-dark {
-  background-color: #09090b;
+  background: linear-gradient(135deg, #31102f 0%, #1e1b4b 100%);
 }
 
 .skeleton-shimmer-dark::after {
@@ -212,12 +212,21 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.48) 50%,
     transparent 100%
   );
   transform: translateX(-100%);
   animation: skeletonWave 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   pointer-events: none;
+}
+
+.dark .skeleton-shimmer-dark::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {

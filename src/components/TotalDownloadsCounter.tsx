@@ -131,7 +131,7 @@ export const TotalDownloadsCounter: React.FC<TotalDownloadsCounterProps> = ({ la
   const formatted = new Intl.NumberFormat('en-US').format(displayCount);
 
   return (
-    <div className="pb-8 mb-8 border-b border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="mb-8 rounded-2xl bg-zinc-50/90 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800 px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div className="flex items-start sm:items-center gap-3.5">
         <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-500/15 border border-rose-100 dark:border-rose-500/30 text-[#E11D48] dark:text-rose-400 shrink-0">
           <Download className="w-5 h-5" aria-hidden="true" />
@@ -144,7 +144,7 @@ export const TotalDownloadsCounter: React.FC<TotalDownloadsCounterProps> = ({ la
         </div>
       </div>
 
-      <div className="flex flex-col sm:items-end gap-0.5 pl-[3.375rem] sm:pl-0">
+      <div className="flex items-baseline justify-between sm:flex-col sm:items-end gap-1 pt-3 border-t border-zinc-200/70 dark:border-zinc-800 sm:pt-0 sm:border-t-0">
         <p
           aria-live="off"
           className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 tabular-nums"

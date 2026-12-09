@@ -9,8 +9,10 @@ import {
   Moon,
   ShieldCheck,
   Sun,
+  UserRound,
 } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { BrandWordmark } from './components/BrandWordmark';
 import { CustomCursor } from './components/CustomCursor';
 import { DeveloperProfileModal } from './components/DeveloperProfileModal';
 import { ExtractorWorkspace, type ExtractorWorkspaceHandle } from './components/ExtractorWorkspace';
@@ -76,9 +78,10 @@ export function App() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4 sm:gap-8">
             <a
               href="#top"
-              className="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 whitespace-nowrap shrink-0 transition-opacity hover:opacity-80"
+              aria-label={t.brand}
+              className="font-display text-xl sm:text-[1.35rem] font-extrabold tracking-tight whitespace-nowrap shrink-0 transition-opacity hover:opacity-95"
             >
-              {t.brand}
+              <BrandWordmark />
             </a>
 
             <nav
@@ -109,37 +112,37 @@ export function App() {
               >
                 {t.nav.faq}
               </a>
-              <button
-                type="button"
-                onClick={() => setDeveloperModalOpen(true)}
-                className="hover:text-zinc-900 dark:hover:text-zinc-100 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                {t.nav.developer}
-              </button>
-            </nav>
-
-            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-              <PWAInstallButton
-                lang={lang}
-                variant="header"
-                onInstalled={() => showToast(t.pwa.installedToast)}
-              />
               <motion.button
                 type="button"
+                whileHover={{ y: -1, scale: 1.02 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => setDeveloperModalOpen(true)}
-                className="md:hidden px-3 py-2 min-h-[40px] text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 dark:hover:text-white border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-rose-500/12 via-amber-500/10 to-pink-500/12 hover:from-rose-500/20 hover:via-amber-500/15 hover:to-pink-500/20 text-[#E11D48] dark:text-rose-300 border border-rose-200/90 dark:border-rose-500/30 font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-2xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E11D48]"
               >
-                {t.nav.developer}
+                <UserRound className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{t.nav.developer}</span>
+              </motion.button>
+            </nav>
+
+            <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+              <motion.button
+                type="button"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.96 }}
+                onClick={() => setDeveloperModalOpen(true)}
+                className="md:hidden inline-flex items-center gap-1.5 px-2.5 py-2 min-h-[40px] rounded-lg bg-gradient-to-r from-rose-500/12 via-amber-500/10 to-pink-500/12 hover:from-rose-500/20 hover:to-pink-500/20 text-[#E11D48] dark:text-rose-300 border border-rose-200/90 dark:border-rose-500/30 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-2xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E11D48]"
+              >
+                <UserRound className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{t.nav.developer}</span>
               </motion.button>
               <motion.button
                 type="button"
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={handleTopCta}
-                className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] text-xs font-semibold text-white dark:text-zinc-950 bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-white rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E11D48]"
+                className="btn-shimmer inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 min-h-[40px] text-xs font-semibold text-white bg-gradient-to-r from-[#E11D48] to-[#DB2777] hover:from-[#BE123C] hover:to-[#BE185D] rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-xs shadow-rose-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E11D48]"
               >
-                <ClipboardPaste className="w-3.5 h-3.5" aria-hidden="true" />
+                <ClipboardPaste className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{t.topCta}</span>
               </motion.button>
             </div>
@@ -148,7 +151,7 @@ export function App() {
 
         <main className="flex-1">
           {/* Studio Hero Split with Particle Canvas & 3D Floating Card */}
-          <section className="relative overflow-hidden py-7 sm:py-11 lg:py-16">
+          <section className="relative overflow-hidden py-6 sm:py-10 lg:py-14">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 studio-grid-bg opacity-55 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]"
@@ -188,7 +191,7 @@ export function App() {
                             onClick={() => handleThemeChange('light')}
                             className={`relative inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E11D48] ${
                               theme === 'light'
-                                ? 'text-white dark:text-zinc-950'
+                                ? 'text-white'
                                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                             }`}
                           >
@@ -196,7 +199,7 @@ export function App() {
                               <motion.span
                                 layoutId="theme-pill"
                                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                                className="absolute inset-0 bg-zinc-900 dark:bg-zinc-100 rounded-md"
+                                className="absolute inset-0 bg-gradient-to-r from-amber-500 to-orange-500 rounded-md shadow-xs"
                               />
                             )}
                             <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -211,7 +214,7 @@ export function App() {
                             onClick={() => handleThemeChange('dark')}
                             className={`relative inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E11D48] ${
                               theme === 'dark'
-                                ? 'text-white dark:text-zinc-950'
+                                ? 'text-white'
                                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                             }`}
                           >
@@ -219,7 +222,7 @@ export function App() {
                               <motion.span
                                 layoutId="theme-pill"
                                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                                className="absolute inset-0 bg-zinc-900 dark:bg-zinc-100 rounded-md"
+                                className="absolute inset-0 bg-gradient-to-r from-indigo-600 to-violet-600 rounded-md shadow-xs"
                               />
                             )}
                             <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -239,7 +242,7 @@ export function App() {
                             onClick={() => setLang('mr')}
                             className={`relative px-2.5 py-1.5 min-h-[34px] text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                               lang === 'mr'
-                                ? 'text-white dark:text-zinc-950'
+                                ? 'text-white'
                                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                             }`}
                           >
@@ -247,7 +250,7 @@ export function App() {
                               <motion.span
                                 layoutId="lang-pill"
                                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                                className="absolute inset-0 bg-zinc-900 dark:bg-zinc-100 rounded-md"
+                                className="absolute inset-0 bg-gradient-to-r from-[#E11D48] to-[#DB2777] rounded-md shadow-xs"
                               />
                             )}
                             <span className="relative z-10">मराठी</span>
@@ -257,7 +260,7 @@ export function App() {
                             onClick={() => setLang('en')}
                             className={`relative px-2.5 py-1.5 min-h-[34px] text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                               lang === 'en'
-                                ? 'text-white dark:text-zinc-950'
+                                ? 'text-white'
                                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                             }`}
                           >
@@ -265,7 +268,7 @@ export function App() {
                               <motion.span
                                 layoutId="lang-pill"
                                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                                className="absolute inset-0 bg-zinc-900 dark:bg-zinc-100 rounded-md"
+                                className="absolute inset-0 bg-gradient-to-r from-[#E11D48] to-[#DB2777] rounded-md shadow-xs"
                               />
                             )}
                             <span className="relative z-10">English</span>
@@ -289,7 +292,7 @@ export function App() {
                     </p>
                   </div>
 
-                  <div className="hidden sm:flex flex-wrap items-center gap-4 pt-2">
+                  <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
                     <motion.a
                       whileHover={{ y: -2 }}
                       whileTap={{ scale: 0.97 }}
@@ -298,7 +301,7 @@ export function App() {
                         e.preventDefault();
                         handleTopCta();
                       }}
-                      className="btn-shimmer inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-[#E11D48] to-[#DB2777] hover:from-[#BE123C] hover:to-[#BE185D] rounded-xl transition-all whitespace-nowrap shadow-sm shadow-rose-500/20"
+                      className="hidden sm:inline-flex btn-shimmer items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-[#E11D48] to-[#DB2777] hover:from-[#BE123C] hover:to-[#BE185D] rounded-xl transition-all whitespace-nowrap shadow-sm shadow-rose-500/20"
                     >
                       <span>{t.downloadAction}</span>
                     </motion.a>
@@ -306,7 +309,7 @@ export function App() {
                       whileHover={{ y: -2 }}
                       whileTap={{ scale: 0.97 }}
                       href="#how-to-use"
-                      className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-zinc-700 dark:text-zinc-200 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-xl transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 min-h-[44px] text-xs sm:text-sm font-medium text-zinc-700 dark:text-zinc-200 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-xl transition-colors whitespace-nowrap"
                     >
                       <span>{t.nav.howToUse}</span>
                     </motion.a>
@@ -329,7 +332,7 @@ export function App() {
                     aria-hidden="true"
                     className="orbital-ring pointer-events-none absolute top-1/2 left-1/2 w-[23rem] h-[23rem] rounded-full border border-dashed border-rose-400/35 dark:border-rose-500/30"
                   />
-                  <div className="hero-card-3d group relative h-full min-h-[300px] rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-900 shadow-[0_24px_60px_-20px_rgba(225,29,72,0.28)] dark:shadow-[0_24px_60px_-20px_rgba(225,29,72,0.36)]">
+                  <div className="hero-card-3d group relative h-full min-h-[300px] rounded-2xl overflow-hidden border border-rose-200/70 dark:border-rose-500/25 bg-gradient-to-br from-[#881337] via-[#9D174D] to-[#4C1D95] shadow-[0_24px_60px_-20px_rgba(225,29,72,0.3)] dark:shadow-[0_24px_60px_-20px_rgba(225,29,72,0.4)]">
                     {!heroImgFailed ? (
                       <img
                         src={HERO_IMAGE}
@@ -339,13 +342,15 @@ export function App() {
                         className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       />
                     ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-zinc-900 to-zinc-800 text-white">
-                        <Globe className="w-8 h-8 text-rose-400 mb-2" />
-                        <span className="font-display font-semibold">InstaKosh</span>
+                      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#881337] via-[#9D174D] to-[#4C1D95] text-white">
+                        <Globe className="w-8 h-8 text-amber-300 mb-2" />
+                        <span className="font-display text-lg font-bold tracking-tight">
+                          <BrandWordmark showUnderline={false} />
+                        </span>
                       </div>
                     )}
-                    <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-zinc-950/90 via-zinc-950/45 to-transparent text-white">
-                      <p className="font-mono text-xs text-zinc-200 tracking-tight transition-transform duration-300 group-hover:translate-x-1">
+                    <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#4C0519]/90 via-[#881337]/50 to-transparent text-white">
+                      <p className="font-mono text-xs text-rose-100 tracking-tight transition-transform duration-300 group-hover:translate-x-1">
                         MP4 1080p · Original Audio · JPG Carousel
                       </p>
                     </div>
@@ -387,7 +392,7 @@ export function App() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {t.features.map((feat, idx) => {
                   const spanClass = idx === 0 || idx === 3 ? 'md:col-span-2' : 'md:col-span-1';
-                  const isFeaturedDark = idx === 0;
+                  const isFeatured = idx === 0;
                   const Icon = FEATURE_ICONS[idx] ?? Film;
 
                   return (
@@ -399,15 +404,15 @@ export function App() {
                       transition={{ duration: 0.32, delay: idx * 0.07 }}
                       whileHover={{ y: -4 }}
                       className={`group relative overflow-hidden ${spanClass} p-6 sm:p-8 rounded-2xl border flex flex-col justify-between gap-6 transition-shadow duration-200 ${
-                        isFeaturedDark
-                          ? 'bg-zinc-950 dark:bg-zinc-900 text-white border-zinc-800 shadow-[0_18px_40px_-20px_rgba(24,24,27,0.5)] hover:shadow-[0_24px_50px_-18px_rgba(225,29,72,0.28)]'
+                        isFeatured
+                          ? 'bg-gradient-to-br from-[#9F1239] via-[#BE123C] to-[#6D28D9] dark:from-[#881337] dark:via-[#9D174D] dark:to-[#4C1D95] text-white border-rose-400/35 shadow-[0_18px_40px_-20px_rgba(225,29,72,0.45)] hover:shadow-[0_24px_50px_-18px_rgba(225,29,72,0.55)]'
                           : 'bg-white dark:bg-zinc-900/90 text-zinc-900 dark:text-zinc-100 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-[0_14px_32px_-16px_rgba(24,24,27,0.14)] dark:hover:shadow-[0_14px_32px_-16px_rgba(0,0,0,0.6)]'
                       }`}
                     >
-                      {isFeaturedDark && (
+                      {isFeatured && (
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-rose-600/15 blur-3xl opacity-60 group-hover:opacity-100 transition-opacity duration-300"
+                          className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-amber-300/20 blur-3xl opacity-70 group-hover:opacity-100 transition-opacity duration-300"
                         />
                       )}
                       <div className="relative space-y-4">
@@ -415,8 +420,8 @@ export function App() {
                           <div className="flex items-center gap-3">
                             <span
                               className={`inline-flex items-center justify-center w-10 h-10 rounded-xl border transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3 ${
-                                isFeaturedDark
-                                  ? 'bg-rose-500/15 border-rose-500/30 text-rose-400'
+                                isFeatured
+                                  ? 'bg-white/15 border-white/25 text-amber-200'
                                   : 'bg-rose-50 dark:bg-rose-500/15 border-rose-100 dark:border-rose-500/30 text-[#E11D48] dark:text-rose-400'
                               }`}
                             >
@@ -424,7 +429,7 @@ export function App() {
                             </span>
                             <span
                               className={`font-mono text-xs tabular-nums ${
-                                isFeaturedDark ? 'text-zinc-400' : 'text-zinc-500 dark:text-zinc-400'
+                                isFeatured ? 'text-rose-100' : 'text-zinc-500 dark:text-zinc-400'
                               }`}
                             >
                               {feat.num}
@@ -432,7 +437,7 @@ export function App() {
                           </div>
                           <span
                             className={`text-xs font-medium ${
-                              isFeaturedDark ? 'text-zinc-400' : 'text-zinc-500 dark:text-zinc-400'
+                              isFeatured ? 'text-rose-100' : 'text-zinc-500 dark:text-zinc-400'
                             }`}
                           >
                             {feat.meta}
@@ -440,14 +445,14 @@ export function App() {
                         </div>
                         <h3
                           className={`font-display text-xl font-semibold ${
-                            isFeaturedDark ? 'text-white' : 'text-zinc-900 dark:text-zinc-50'
+                            isFeatured ? 'text-white' : 'text-zinc-900 dark:text-zinc-50'
                           }`}
                         >
                           {feat.title}
                         </h3>
                         <p
                           className={`text-sm sm:text-base leading-relaxed ${
-                            isFeaturedDark ? 'text-zinc-300' : 'text-zinc-600 dark:text-zinc-300'
+                            isFeatured ? 'text-rose-50/95' : 'text-zinc-600 dark:text-zinc-300'
                           }`}
                         >
                           {feat.desc}
@@ -589,20 +594,17 @@ export function App() {
                           aria-hidden="true"
                         />
                       </button>
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            key="faq-answer"
-                            initial={{ opacity: 0, y: -4 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -4 }}
-                            transition={{ duration: 0.18 }}
-                            className="px-5 pb-4 pt-0 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed border-t border-zinc-100 dark:border-zinc-800"
-                          >
+                      <div
+                        className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="px-5 pb-4 pt-0 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed border-t border-zinc-100 dark:border-zinc-800">
                             <p className="pt-3">{item.a}</p>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                          </div>
+                        </div>
+                      </div>
                     </motion.div>
                   );
                 })}
@@ -620,12 +622,28 @@ export function App() {
               <div className="space-y-1">
                 <a
                   href="#top"
-                  className="font-display text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50"
+                  aria-label={t.brand}
+                  className="inline-block font-display text-lg sm:text-xl font-extrabold tracking-tight"
                 >
-                  {t.brand}
+                  <BrandWordmark />
                 </a>
-                <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                  {t.footerCredit}
+                <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm font-medium">
+                  <span className="text-[#E11D48] dark:text-rose-400 font-semibold">
+                    {t.footerCreditParts.prefix}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setDeveloperModalOpen(true)}
+                    className="bg-gradient-to-r from-[#E11D48] via-[#EA580C] via-[#7C3AED] to-[#2563EB] dark:from-rose-400 dark:via-amber-300 dark:to-sky-400 bg-clip-text text-transparent font-bold hover:opacity-85 transition-opacity cursor-pointer text-left"
+                  >
+                    {t.footerCreditParts.name}
+                  </button>
+                  <span className="text-zinc-400 dark:text-zinc-600" aria-hidden="true">
+                    ·
+                  </span>
+                  <span className="text-[#0F766E] dark:text-teal-400 font-semibold">
+                    {t.footerCreditParts.rights}
+                  </span>
                 </p>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400">{t.footerNote}</p>
               </div>
@@ -655,13 +673,16 @@ export function App() {
                 >
                   {t.nav.faq}
                 </a>
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ y: -1, scale: 1.02 }}
+                  whileTap={{ scale: 0.96 }}
                   onClick={() => setDeveloperModalOpen(true)}
-                  className="hover:text-zinc-900 dark:hover:text-zinc-100 whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-gradient-to-r from-rose-500/12 via-amber-500/10 to-pink-500/12 hover:from-rose-500/20 hover:via-amber-500/15 hover:to-pink-500/20 text-[#E11D48] dark:text-rose-300 border border-rose-200/90 dark:border-rose-500/30 font-semibold transition-colors whitespace-nowrap cursor-pointer shadow-2xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E11D48]"
                 >
-                  {t.nav.developer}
-                </button>
+                  <UserRound className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t.nav.developer}</span>
+                </motion.button>
               </div>
             </div>
           </div>
@@ -686,7 +707,7 @@ export function App() {
               transition={{ duration: 0.18 }}
               role="status"
               aria-live="polite"
-              className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-medium shadow-lg"
+              className="fixed bottom-5 right-5 z-[60] px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#E11D48] to-[#7C3AED] text-white text-xs font-semibold shadow-lg shadow-rose-500/25"
             >
               {toast}
             </motion.div>
