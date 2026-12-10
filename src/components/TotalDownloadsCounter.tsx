@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Download } from 'lucide-react';
 import { COPY, type Language } from '../i18n/copy';
+import { recordDailyDownload } from '../services/analytics';
 
 const STORAGE_KEY = 'instakosh_total_downloads_v1';
 const BASE_COUNT = 1_482_640;
@@ -33,6 +34,7 @@ function persistTotal(value: number): void {
 export function recordGlobalDownload(delta = 1): void {
   if (typeof window === 'undefined') return;
   const safeDelta = Math.max(1, Math.floor(delta));
+  recordDailyDownload(safeDelta);
   window.dispatchEvent(new CustomEvent<number>(DOWNLOAD_EVENT_NAME, { detail: safeDelta }));
 }
 

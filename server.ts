@@ -193,6 +193,8 @@ async function startServer() {
       server: {
         middlewareMode: { server: httpServer },
         ws: { server: httpServer },
+        allowedHosts: true,
+        forwardConsole: false,
       },
       appType: 'spa',
     });

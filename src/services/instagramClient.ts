@@ -1,4 +1,5 @@
 import type { ExtractedMediaItem, ExtractionResult, HistoryEntry, MediaKind } from '../types/instagram';
+import { recordExtractionAttempt } from './analytics';
 
 const HISTORY_STORAGE_KEY = 'instakosh_history_v1';
 const COBALT_ENDPOINT_KEY = 'instakosh_cobalt_endpoint_v1';
@@ -350,6 +351,7 @@ export async function extractInstagramFromClient(rawUrl: string): Promise<Extrac
     if (contentType.includes('application/json')) {
       const data = (await res.json()) as ExtractionResult;
       if (data.ok) {
+        recordExtractionAttempt(true);
         return data;
       }
       if (customCobalt) {
@@ -358,8 +360,12 @@ export async function extractInstagramFromClient(rawUrl: string): Promise<Extrac
           clientCheck.normalized,
           clientCheck.kind || 'video'
         );
-        if (cobaltRes) return cobaltRes;
+        if (cobaltRes) {
+          recordExtractionAttempt(true);
+          return cobaltRes;
+        }
       }
+      recordExtractionAttempt(false);
       return data;
     }
   } catch {
@@ -373,9 +379,13 @@ export async function extractInstagramFromClient(rawUrl: string): Promise<Extrac
       clientCheck.normalized,
       clientCheck.kind || 'video'
     );
-    if (cobaltRes) return cobaltRes;
+    if (cobaltRes) {
+      recordExtractionAttempt(true);
+      return cobaltRes;
+    }
   }
 
+  recordExtractionAttempt(false);
   return {
     ok: false,
     sourceUrl: rawUrl,

@@ -19,6 +19,7 @@ import { ExtractorWorkspace, type ExtractorWorkspaceHandle } from './components/
 import { HeroParticleCanvas } from './components/HeroParticleCanvas';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PWAInstallButton } from './components/PWAInstallButton';
+import { QRInstallSheet } from './components/QRInstallSheet';
 import { TotalDownloadsCounter } from './components/TotalDownloadsCounter';
 import { useTheme } from './hooks/useTheme';
 import { COPY, type Language } from './i18n/copy';
@@ -730,6 +731,8 @@ export function App() {
           onClose={() => setDeveloperModalOpen(false)}
           onNotify={showToast}
         />
+
+        <QRInstallSheet lang={lang} onInstalled={() => showToast(t.pwa.installedToast)} />
 
         <OfflineIndicator lang={lang} />
 

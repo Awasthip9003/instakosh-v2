@@ -1,7 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Check, Copy, ExternalLink, Mail, User, X } from 'lucide-react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Check, Copy, ExternalLink, Mail, QrCode, User, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { COPY, type Language } from '../i18n/copy';
+import { QRCodeShareModal } from './QRCodeShareModal';
+
+const DeveloperAnalyticsChart = lazy(() =>
+  import('./DeveloperAnalyticsChart').then((mod) => ({ default: mod.DeveloperAnalyticsChart }))
+);
 
 const DEVELOPER_PHOTO = '/developer-photo.jpg';
 const DEVELOPER_EMAIL = 'awasthip9003@gmail.com';
@@ -48,6 +53,7 @@ export function DeveloperProfileModal({
 }: DeveloperProfileModalProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
+  const [qrModalOpen, setQrModalOpen] = useState(false);
   const [spotlight, setSpotlight] = useState<{ x: number; y: number; active: boolean }>({
     x: 0,
     y: 0,
@@ -58,7 +64,10 @@ export function DeveloperProfileModal({
   const t = COPY[lang].developerProfile;
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setQrModalOpen(false);
+      return;
+    }
 
     setImgFailed(false);
     setSpotlight((prev) => ({ ...prev, active: false }));
@@ -66,7 +75,7 @@ export function DeveloperProfileModal({
     document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && !qrModalOpen) {
         onClose();
       }
     };
@@ -76,7 +85,7 @@ export function DeveloperProfileModal({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [open, onClose]);
+  }, [open, qrModalOpen, onClose]);
 
   const handleCopyEmail = async () => {
     try {
@@ -100,8 +109,9 @@ export function DeveloperProfileModal({
   };
 
   return (
-    <AnimatePresence>
-      {open && (
+    <>
+      <AnimatePresence>
+        {open && (
         <motion.div
           key="developer-modal-backdrop"
           initial={{ opacity: 0 }}
@@ -120,7 +130,7 @@ export function DeveloperProfileModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 320, damping: 27, mass: 0.9 }}
-            className="w-full sm:max-w-lg flex flex-col max-h-[92dvh] bg-white dark:bg-zinc-900 rounded-t-2xl sm:rounded-2xl border border-zinc-200/90 dark:border-zinc-800 shadow-[0_28px_80px_-20px_rgba(225,29,72,0.35)] overflow-hidden"
+            className="w-full sm:max-w-xl flex flex-col max-h-[92dvh] bg-white dark:bg-zinc-900 rounded-t-2xl sm:rounded-2xl border border-zinc-200/90 dark:border-zinc-800 shadow-[0_28px_80px_-20px_rgba(225,29,72,0.35)] overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Animated Accent Hairline */}
@@ -239,7 +249,7 @@ export function DeveloperProfileModal({
                 {t.bio}
               </motion.p>
 
-              <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-t border-b border-zinc-200 dark:border-zinc-800">
+              <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-t border-zinc-200 dark:border-zinc-800">
                 {/* Email */}
                 <motion.div
                   variants={MODAL_ITEM_VARIANTS}
@@ -378,12 +388,57 @@ export function DeveloperProfileModal({
                     />
                   </motion.a>
                 </motion.div>
+                {/* Share via QR Code */}
+                <motion.div
+                  variants={MODAL_ITEM_VARIANTS}
+                  className="py-3.5 px-2 -mx-2 rounded-xl hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40 transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                      {t.qrLabel}
+                    </p>
+                    <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100 leading-snug">
+                      {t.qrSubtitle}
+                    </p>
+                  </div>
+                  <motion.button
+                    type="button"
+                    whileHover={{ y: -2, scale: 1.02 }}
+                    whileTap={{ scale: 0.96 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+                    onClick={() => setQrModalOpen(true)}
+                    className="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto px-4 py-2 min-h-[44px] text-xs font-semibold text-teal-800 dark:text-teal-200 bg-gradient-to-r from-teal-50 to-emerald-50 dark:from-teal-500/20 dark:to-emerald-500/20 hover:from-teal-100 hover:to-emerald-100 dark:hover:from-teal-500/30 dark:hover:to-emerald-500/30 border border-teal-200 dark:border-teal-500/40 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-2xs"
+                  >
+                    <QrCode className="w-3.5 h-3.5 text-[#0D9488] dark:text-teal-300 shrink-0" aria-hidden="true" />
+                    <span>{t.showQrBtn}</span>
+                  </motion.button>
+                </motion.div>
               </div>
+
+              <motion.div variants={MODAL_ITEM_VARIANTS}>
+                <Suspense
+                  fallback={
+                    <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-3">
+                      <div className="h-5 w-44 rounded skeleton-shimmer" />
+                      <div className="h-[205px] w-full rounded-xl skeleton-shimmer" />
+                    </div>
+                  }
+                >
+                  <DeveloperAnalyticsChart lang={lang} active={open} />
+                </Suspense>
+              </motion.div>
             </motion.div>
           </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
+    <QRCodeShareModal
+      open={qrModalOpen}
+      lang={lang}
+      onClose={() => setQrModalOpen(false)}
+      onNotify={onNotify}
+    />
+    </>
   );
 }
 
